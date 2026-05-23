@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahalakshmi Harvesters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:       #C9943A;
+  --gold-light: #E8B96A;
+  --gold-pale:  #FDF6E8;
+  --gold-dark:  #8B6420;
+  --green:      #2D6A4F;
+  --green-light:#52B788;
+  --green-pale: #EBF5EF;
+  --green-dark: #1B4332;
+  --earth:      #6B4226;
+  --earth-pale: #F5EDE8;
+  --red:        #A83232;
+  --red-pale:   #FAEAEA;
+  --ink:        #1A1A2E;
+  --ink2:       #2C2C3E;
+  --muted:      #6B6B80;
+  --border:     rgba(201,148,58,0.18);
+  --border2:    rgba(201,148,58,0.35);
+  --surface:    #FFFDF7;
+  --surface2:   #FDF8EE;
+  --white:      #FFFFFF;
+  --shadow-sm:  0 1px 4px rgba(26,26,46,0.06), 0 0 0 0.5px rgba(201,148,58,0.12);
+  --shadow-md:  0 4px 20px rgba(26,26,46,0.10), 0 0 0 0.5px rgba(201,148,58,0.15);
+  --shadow-lg:  0 12px 40px rgba(26,26,46,0.14);
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  22px;
+  --font-head:  'Playfair Display', Georgia, serif;
+  --font-body:  'DM Sans', system-ui, sans-serif;
+  --font-mono:  'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--surface);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(201,148,58,0.08) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(201,148,58,0.04) 39px,
+      rgba(201,148,58,0.04) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(201,148,58,0.04) 39px,
+      rgba(201,148,58,0.04) 40px
+    );
+}
+
+/* ── Layout ── */
+.app {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  padding: 2.5rem 1rem 2rem;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto 0;
+  max-width: 480px;
+}
+
+.header-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 18px rgba(201,148,58,0.35), 0 0 0 4px rgba(201,148,58,0.12);
+  font-size: 30px;
+}
+
+.header h1 {
+  font-family: var(--font-head);
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.header h1 span {
+  color: var(--gold);
+}
+
+.header-tagline {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+  font-weight: 400;
+}
+
+.owners-row {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.owner-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  border: 0.5px solid var(--border2);
+  border-radius: 50px;
+  padding: 7px 16px 7px 8px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.owner-pill:hover { box-shadow: var(--shadow-md); }
+
+.owner-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.owner-info { line-height: 1.3; }
+.owner-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.owner-phone {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* ── Season Bar ── */
+.season-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--green-dark);
+  border-radius: var(--radius-lg);
+  padding: 10px 18px;
+  margin: 1.5rem 0 1rem;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.season-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-light);
+  font-size: 13px;
+  font-weight: 500;
+}
+.season-label .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green-light);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+.season-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.season-input-wrap input {
+  background: rgba(255,255,255,0.1);
+  border: 0.5px solid rgba(82,183,136,0.4);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 10px;
+  font-family: var(--font-body);
+  width: 180px;
+}
+.season-input-wrap input::placeholder { color: rgba(255,255,255,0.4); }
+.season-input-wrap input:focus { outline: none; border-color: var(--green-light); }
+.btn-season-save {
+  background: var(--green-light);
+  color: var(--green-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-season-save:hover { opacity: 0.85; }
+
+/* ── Tabs ── */
+.tabs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.tabs-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  flex: 1;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.tabs-scroll::-webkit-scrollbar { display: none; }
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 0.5px solid var(--border2);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  white-space: nowrap;
+  background: var(--white);
+  color: var(--muted);
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow-sm);
+}
+.tab:hover { color: var(--ink); border-color: var(--gold); }
+.tab.active {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--white);
+  border-color: transparent;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(201,148,58,0.35);
+}
+.tab .tab-count {
+  background: rgba(255,255,255,0.25);
+  border-radius: 50px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+.tab:not(.active) .tab-count {
+  background: rgba(26,26,46,0.08);
+  color: var(--muted);
+}
+
+.btn-next-day {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-body);
+  box-shadow: 0 4px 14px rgba(45,106,79,0.3);
+  transition: all 0.2s;
+}
+.btn-next-day:hover { background: var(--green-dark); transform: translateY(-1px); }
+.btn-next-day:active { transform: translateY(0); }
+
+/* ── Page Card ── */
+.page-card {
+  background: var(--white);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 1.2rem;
+  animation: slideIn 0.25s ease;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.page-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink2) 100%);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.page-date {
+  font-family: var(--font-head);
+  font-size: 18px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-date-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(201,148,58,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.page-badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 50px;
+  letter-spacing: 0.3px;
+}
+.badge-gold {
+  background: rgba(201,148,58,0.2);
+  color: var(--gold-light);
+  border: 0.5px solid rgba(201,148,58,0.35);
+}
+.badge-green {
+  background: rgba(82,183,136,0.2);
+  color: var(--green-light);
+  border: 0.5px solid rgba(82,183,136,0.3);
+}
+
+/* ── Entry Form ── */
+.form-section {
+  padding: 20px;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--gold-pale);
+}
+
+.form-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 2fr 90px 90px 2fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .form-grid .field-place { grid-column: 1 / -1; }
+  .form-grid .field-add   { grid-column: 1 / -1; }
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 5px;
+}
+
+.field input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid rgba(201,148,58,0.3);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--ink);
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,148,58,0.12);
+}
+.field input::placeholder { color: #bbb; }
+
+.btn-add-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--white);
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  box-shadow: 0 4px 14px rgba(201,148,58,0.3);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-add-entry:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-add-entry:active { transform: translateY(0); }
+
+/* ── Entries Table ── */
+.entries-section {
+  padding: 0;
+}
+
+.entries-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--muted);
+  font-size: 14px;
+}
+.entries-empty .big-icon { font-size: 40px; display: block; margin-bottom: 10px; opacity: 0.4; }
+
+.entries-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.entries-table thead tr {
+  background: var(--surface2);
+}
+
+.entries-table th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.entries-table td {
+  padding: 11px 16px;
+  border-bottom: 0.5px solid rgba(201,148,58,0.07);
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+.entries-table tbody tr:last-child td { border-bottom: none; }
+
+.entries-table tbody tr:hover td {
+  background: var(--gold-pale);
+}
+
+.td-name {
+  font-weight: 500;
+  color: var(--green-dark);
+  font-size: 14px;
+}
+.td-name.repeat { color: var(--muted); font-style: italic; }
+
+.td-time {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  display: inline-block;
+}
+
+.td-place {
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.subtotal-row td {
+  background: linear-gradient(90deg, var(--green-pale), transparent);
+  font-size: 12px;
+  color: var(--green-dark);
+  font-weight: 500;
+  padding: 6px 16px;
+}
+.subtotal-row td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-delete {
+  background: transparent;
+  border: 0.5px solid transparent;
+  color: #ccc;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  transition: all 0.15s;
+  line-height: 1;
+}
+.btn-delete:hover {
+  background: var(--red-pale);
+  color: var(--red);
+  border-color: rgba(168,50,50,0.2);
+}
+
+/* ── Day Totals ── */
+.totals-section {
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink2) 100%);
+  border-top: 0.5px solid rgba(201,148,58,0.2);
+}
+
+.totals-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 12px;
+}
+
+.totals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.total-chip {
+  background: rgba(255,255,255,0.06);
+  border: 0.5px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  transition: background 0.2s;
+}
+.total-chip:hover { background: rgba(255,255,255,0.1); }
+
+.total-chip-name {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.total-chip-val {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  font-family: var(--font-mono);
+  letter-spacing: -0.5px;
+}
+
+.total-chip-sub {
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 2px;
+}
+
+.total-chip.grand {
+  background: linear-gradient(135deg, rgba(201,148,58,0.25), rgba(201,148,58,0.1));
+  border-color: rgba(201,148,58,0.4);
+}
+.total-chip.grand .total-chip-name { color: var(--gold-light); }
+.total-chip.grand .total-chip-val  { color: var(--gold-light); }
+.total-chip.grand .total-chip-sub  { color: rgba(232,185,106,0.5); }
+
+/* ── Action Bar ── */
+.action-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.btn-action {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 0.5px solid var(--border2);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.btn-action:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); border-color: var(--gold); color: var(--gold-dark); }
+.btn-action .icon { font-size: 16px; }
+
+/* ── Season Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,26,46,0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  border: 0.5px solid var(--border2);
+  padding: 0;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.25s;
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+.modal-head {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink2) 100%);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-head h3 { color: var(--white); font-family: var(--font-head); font-size: 18px; }
+.modal-close {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: var(--white);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.2); }
+
+.modal-body { padding: 20px 22px; }
+
+.season-totals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.season-total-item {
+  background: var(--surface2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+.season-total-item .sn { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+.season-total-item .sv { font-size: 18px; font-weight: 600; color: var(--ink); font-family: var(--font-mono); }
+.season-total-item .ss { font-size: 11px; color: var(--muted); }
+.season-total-item.grand-item {
+  grid-column: 1/-1;
+  background: linear-gradient(135deg, var(--gold-pale), #FFF9EE);
+  border-color: rgba(201,148,58,0.4);
+}
+.season-total-item.grand-item .sn { color: var(--gold-dark); }
+.season-total-item.grand-item .sv { color: var(--gold); font-size: 24px; }
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+.btn-modal-sec {
+  padding: 9px 18px;
+  border-radius: 50px;
+  border: 0.5px solid var(--border2);
+  background: var(--white);
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.btn-modal-pri {
+  padding: 9px 20px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  box-shadow: 0 4px 14px rgba(201,148,58,0.3);
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--ink);
+  color: var(--white);
+  padding: 11px 22px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 300;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  font-size: 11.5px;
+  color: var(--muted);
+  border-top: 0.5px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-emblem">🌾</div>
+    <h1><span>MAHALAKSHMI</span> HARVESTERS</h1>
+    <div class="header-tagline">Crop Cutting Time Register</div>
+    <div class="owners-row">
+      <div class="owner-pill">
+        <div class="owner-avatar">ND</div>
+        <div class="owner-info">
+          <div class="owner-name">N. Dhanunjaya</div>
+          <div class="owner-phone">📞 91338075715</div>
+        </div>
+      </div>
+      <div class="owner-pill">
+        <div class="owner-avatar">NG</div>
+        <div class="owner-info">
+          <div class="owner-name">N. Govindu</div>
+          <div class="owner-phone">📞 9553075715</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Season Bar -->
+  <div class="season-bar">
+    <div class="season-label">
+      <div class="dot"></div>
+      <span>Active season:</span>
+      <strong id="season-display" style="color:#fff"></strong>
+    </div>
+    <div class="season-input-wrap">
+      <input type="text" id="season-input" placeholder="e.g. Kharif 2025">
+      <button class="btn-season-save" onclick="saveSeason()">Save</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs-wrapper">
+    <div class="tabs-scroll" id="tabs-container"></div>
+    <button class="btn-next-day" onclick="addPage()">
+      ➕ Next Day
+    </button>
+  </div>
+
+  <!-- Page Content -->
+  <div id="page-content"></div>
+
+  <!-- Action Bar -->
+  <div class="action-bar">
+    <button class="btn-action" onclick="printAll()">
+      <span class="icon">🖨️</span> Print / Export PDF
+    </button>
+    <button class="btn-action" onclick="copyText()">
+      <span class="icon">📋</span> Copy Summary
+    </button>
+    <button class="btn-action" onclick="showSeasonSummary()">
+      <span class="icon">📊</span> Full Season Total
+    </button>
+    <button class="btn-action" onclick="clearAll()" style="color:#A83232;border-color:rgba(168,50,50,0.25)">
+      <span class="icon">🗑️</span> Reset All Data
+    </button>
+  </div>
+
+  <div class="footer">
+    Data saved in browser — works offline &nbsp;·&nbsp; Mahalakshmi Harvesters © 2025
+  </div>
+</div>
+
+<!-- Season Summary Modal -->
+<div class="modal-overlay" id="modal-season">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Full Season Totals</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="season-content"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-sec" onclick="closeModal()">Close</button>
+        <button class="btn-modal-pri" onclick="printAll()">🖨️ Print</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'mhl_harvesters_v2';
+
+let data = { pages: [], seasonLabel: 'Kharif / Rabi 2025-26' };
+let activePage = 0;
+
+/* ── Persistence ── */
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+function load() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) data = JSON.parse(s);
+  } catch(e) {}
+  if (!data.pages || !data.pages.length) initFirstPage();
+  if (!data.seasonLabel) data.seasonLabel = 'Kharif / Rabi 2025-26';
+}
+
+function initFirstPage() {
+  data.pages = [{ id: Date.now(), date: formatDate(new Date()), entries: [] }];
+  save();
+}
+
+/* ── Helpers ── */
+function formatDate(d) {
+  return d.toLocaleDateString('en-IN', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+}
+function hm(totalMin) {
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  return h > 0 ? `${h}h ${m.toString().padStart(2,'0')}m` : `${m}m`;
+}
+function groupByName(entries) {
+  const map = {};
+  entries.forEach(e => {
+    if (!map[e.name]) map[e.name] = [];
+    map[e.name].push(e);
+  });
+  return map;
+}
+function pageTotal(entries) {
+  return entries.reduce((s, e) => s + e.hours * 60 + e.minutes, 0);
+}
+function seasonTotals() {
+  const map = {};
+  data.pages.forEach(p => p.entries.forEach(e => {
+    if (!map[e.name]) map[e.name] = 0;
+    map[e.name] += e.hours * 60 + e.minutes;
+  }));
+  return map;
+}
+function allNames() {
+  const s = new Set();
+  data.pages.forEach(p => p.entries.forEach(e => s.add(e.name)));
+  return [...s];
+}
+
+/* ── Toast ── */
+function toast(msg, emoji = '✅') {
+  const t = document.getElementById('toast');
+  t.innerHTML = emoji + ' ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ── Season ── */
+function saveSeason() {
+  const v = document.getElementById('season-input').value.trim();
+  if (!v) return;
+  data.seasonLabel = v;
+  document.getElementById('season-input').value = '';
+  save();
+  renderSeasonBar();
+  toast('Season label updated');
+}
+function renderSeasonBar() {
+  document.getElementById('season-display').textContent = data.seasonLabel;
+  document.getElementById('season-input').placeholder = data.seasonLabel;
+}
+
+/* ── Tabs ── */
+function renderTabs() {
+  const c = document.getElementById('tabs-container');
+  c.innerHTML = '';
+  data.pages.forEach((p, i) => {
+    const t = document.createElement('button');
+    t.className = 'tab' + (i === activePage ? ' active' : '');
+    const cnt = p.entries.length;
+    t.innerHTML = `📅 ${p.date}${cnt > 0 ? `<span class="tab-count">${cnt}</span>` : ''}`;
+    t.onclick = () => { activePage = i; render(); };
+    c.appendChild(t);
+  });
+  // scroll active tab into view
+  setTimeout(() => {
+    const active = c.querySelector('.tab.active');
+    if (active) active.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }, 50);
+}
+
+/* ── Page Render ── */
+function renderPage() {
+  const pg = data.pages[activePage];
+  const entries = pg.entries;
+  const grouped = groupByName(entries);
+  const names = Object.keys(grouped);
+
+  /* Table rows */
+  let tableRows = '';
+  const seenNames = {};
+  entries.forEach(e => {
+    const isRepeat = seenNames[e.name] > 0;
+    seenNames[e.name] = (seenNames[e.name] || 0) + 1;
+    tableRows += `<tr>
+      <td class="td-name ${isRepeat ? 'repeat' : ''}">${isRepeat ? '↳ ' + e.name : e.name}</td>
+      <td><span class="td-time">${e.hours}h ${String(e.minutes).padStart(2,'0')}m</span></td>
+      <td><span class="td-place">📍 ${e.place}</span></td>
+      <td style="text-align:right">
+        <button class="btn-delete" onclick="deleteEntry(${activePage},${e.id})" title="Delete">✕</button>
+      </td>
+    </tr>`;
+  });
+
+  /* Subtotals for repeated names */
+  names.forEach(name => {
+    const rows = grouped[name];
+    if (rows.length > 1) {
+      const sub = rows.reduce((s, e) => s + e.hours * 60 + e.minutes, 0);
+      // find last index of this name in entries to insert subtotal after
+      // We'll show subtotals as separate section in totals instead
+    }
+  });
+
+  /* Totals chips */
+  let chips = '';
+  names.forEach(name => {
+    const mins = grouped[name].reduce((s, e) => s + e.hours * 60 + e.minutes, 0);
+    const cnt  = grouped[name].length;
+    chips += `<div class="total-chip">
+      <div class="total-chip-name">👤 ${name}</div>
+      <div class="total-chip-val">${hm(mins)}</div>
+      <div class="total-chip-sub">${cnt} entr${cnt > 1 ? 'ies' : 'y'}${cnt > 1 ? ' · subtotal' : ''}</div>
+    </div>`;
+  });
+  const tot = pageTotal(entries);
+  chips += `<div class="total-chip grand">
+    <div class="total-chip-name">🌾 Day total</div>
+    <div class="total-chip-val">${hm(tot)}</div>
+    <div class="total-chip-sub">${entries.length} entries · ${names.length} farmer${names.length !== 1 ? 's' : ''}</div>
+  </div>`;
+
+  const html = `
+  <div class="page-card">
+    <div class="page-card-header">
+      <div class="page-date">
+        <div class="page-date-icon">📅</div>
+        ${pg.date}
+      </div>
+      <div class="page-badges">
+        <span class="badge badge-gold">${data.seasonLabel}</span>
+        ${entries.length > 0 ? `<span class="badge badge-green">${entries.length} entries</span>` : ''}
+      </div>
+    </div>
+
+    <!-- Add Entry Form -->
+    <div class="form-section">
+      <div class="form-section-title">✏️ Add crop cutting entry</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Farmer Name</label>
+          <input type="text" id="f-name" placeholder="Enter name…" list="name-datalist" autocomplete="off">
+          <datalist id="name-datalist"></datalist>
+        </div>
+        <div class="field">
+          <label>Hours</label>
+          <input type="number" id="f-hours" min="0" max="23" placeholder="0">
+        </div>
+        <div class="field">
+          <label>Minutes</label>
+          <input type="number" id="f-minutes" min="0" max="59" placeholder="0">
+        </div>
+        <div class="field field-place">
+          <label>Place / Field</label>
+          <input type="text" id="f-place" placeholder="Village or field name…">
+        </div>
+        <div class="field field-add">
+          <label>&nbsp;</label>
+          <button class="btn-add-entry" onclick="addEntry()">➕ Add Entry</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entries Table -->
+    <div class="entries-section">
+      ${entries.length === 0
+        ? `<div class="entries-empty"><span class="big-icon">🌾</span>No entries yet for this day.<br>Add the first crop cutting entry above.</div>`
+        : `<table class="entries-table">
+            <thead><tr>
+              <th>Farmer Name</th>
+              <th>Time</th>
+              <th>Place / Field</th>
+              <th style="text-align:right">Del</th>
+            </tr></thead>
+            <tbody>${tableRows}</tbody>
+          </table>`
+      }
+    </div>
+
+    <!-- Day Totals -->
+    ${entries.length > 0 ? `
+    <div class="totals-section">
+      <div class="totals-section-title">📊 Totals — ${pg.date}</div>
+      <div class="totals-grid">${chips}</div>
+    </div>` : ''}
+  </div>`;
+
+  document.getElementById('page-content').innerHTML = html;
+
+  // Populate datalist
+  const dl = document.getElementById('name-datalist');
+  if (dl) allNames().forEach(n => {
+    const o = document.createElement('option');
+    o.value = n; dl.appendChild(o);
+  });
+
+  // Enter key on last field
+  const fp = document.getElementById('f-place');
+  if (fp) fp.addEventListener('keydown', e => { if (e.key === 'Enter') addEntry(); });
+}
+
+function render() {
+  renderSeasonBar();
+  renderTabs();
+  renderPage();
+}
+
+/* ── CRUD ── */
+function addEntry() {
+  const name    = (document.getElementById('f-name').value || '').trim();
+  const hours   = parseInt(document.getElementById('f-hours').value) || 0;
+  const minutes = parseInt(document.getElementById('f-minutes').value) || 0;
+  const place   = (document.getElementById('f-place').value || '').trim();
+
+  if (!name)   { toast('Please enter a farmer name.', '⚠️'); document.getElementById('f-name').focus(); return; }
+  if (hours === 0 && minutes === 0) { toast('Please enter at least some time.', '⚠️'); document.getElementById('f-hours').focus(); return; }
+  if (!place)  { toast('Please enter a place / field name.', '⚠️'); document.getElementById('f-place').focus(); return; }
+  if (minutes > 59) { toast('Minutes must be 0–59.', '⚠️'); return; }
+
+  const capitalize = s => s.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+  data.pages[activePage].entries.push({
+    id: Date.now(),
+    name: capitalize(name),
+    hours,
+    minutes,
+    place: capitalize(place)
+  });
+  save();
+  render();
+  document.getElementById('f-hours').value = '';
+  document.getElementById('f-minutes').value = '';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-place').value = '';
+  document.getElementById('f-name').focus();
+  toast(`Entry added for ${capitalize(name)}`);
+}
+
+function deleteEntry(pi, id) {
+  if (!confirm('Delete this entry?')) return;
+  data.pages[pi].entries = data.pages[pi].entries.filter(e => e.id !== id);
+  save();
+  render();
+  toast('Entry deleted', '🗑️');
+}
+
+function addPage() {
+  // Next calendar day from last page date
+  const lastDateStr = data.pages[data.pages.length - 1].date;
+  let nextDate = new Date();
+  try {
+    // Try to parse last page date (en-IN locale format)
+    const parsed = new Date(lastDateStr.replace(/(\w+), /, ''));
+    if (!isNaN(parsed)) {
+      nextDate = new Date(parsed);
+      nextDate.setDate(nextDate.getDate() + 1);
+    }
+  } catch(e) {}
+
+  data.pages.push({ id: Date.now(), date: formatDate(nextDate), entries: [] });
+  activePage = data.pages.length - 1;
+  save();
+  render();
+  toast('New day page added');
+}
+
+/* ── Season Modal ── */
+function showSeasonSummary() {
+  const totals = seasonTotals();
+  const names  = Object.keys(totals).sort();
+  const grand  = Object.values(totals).reduce((a, b) => a + b, 0);
+  const totalEntries = data.pages.reduce((s, p) => s + p.entries.length, 0);
+
+  let html = '<div class="season-totals-grid">';
+  names.forEach(n => {
+    const entries = data.pages.reduce((s, p) => s + p.entries.filter(e => e.name === n).length, 0);
+    html += `<div class="season-total-item">
+      <div class="sn">👤 ${n}</div>
+      <div class="sv">${hm(totals[n])}</div>
+      <div class="ss">${entries} entries across all days</div>
+    </div>`;
+  });
+  html += `<div class="season-total-item grand-item">
+    <div class="sn">🌾 Grand total — all pages</div>
+    <div class="sv">${hm(grand)}</div>
+    <div class="ss">${data.pages.length} day(s) · ${totalEntries} total entries · ${names.length} farmer(s)</div>
+  </div>`;
+  html += '</div>';
+
+  document.getElementById('season-content').innerHTML = html;
+  document.getElementById('modal-season').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-season').classList.remove('open');
+}
+document.getElementById('modal-season').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+/* ── Print ── */
+function buildPrintHTML() {
+  const totals = seasonTotals();
+  const grand  = Object.values(totals).reduce((a, b) => a + b, 0);
+
+  let body = `<!DOCTYPE html><html><head><meta charset="utf-8">
+  <title>Mahalakshmi Harvesters — ${data.seasonLabel}</title>
+  <style>
+    body { font-family: Georgia, serif; font-size: 13px; color: #111; margin: 0; padding: 24px; }
+    h1 { font-size: 24px; text-align: center; margin-bottom: 4px; }
+    .center { text-align: center; }
+    .tagline { text-align:center; font-size:12px; color:#666; margin-bottom:6px; }
+    .owners { display:flex; justify-content:center; gap:40px; margin:8px 0 16px; font-size:12px; color:#333; }
+    hr { border:none; border-top: 1.5px solid #C9943A; margin: 12px 0; }
+    .page-title { font-size:15px; font-weight:bold; margin:20px 0 8px; padding-bottom:4px; border-bottom:2px solid #2D6A4F; }
+    table { width:100%; border-collapse:collapse; margin-bottom:10px; font-size:12px; }
+    th { background:#f5f0e8; padding:7px 10px; text-align:left; border:1px solid #ddd; font-size:11px; text-transform:uppercase; letter-spacing:.5px; }
+    td { padding:6px 10px; border:1px solid #eee; }
+    tr:nth-child(even) td { background:#fafafa; }
+    .totals-row { background:#EBF5EF !important; font-weight:bold; }
+    .grand-row { background:#FDF6E8 !important; font-weight:bold; font-size:13px; }
+    .season-head { margin-top:28px; font-size:16px; font-weight:bold; border-bottom:2px solid #C9943A; padding-bottom:6px; margin-bottom:12px; }
+    @media print { body { padding:10px; } }
+  </style></head><body>`;
+
+  body += `<h1>🌾 MAHALAKSHMI HARVESTERS</h1>
+  <div class="tagline">Crop Cutting Time Register</div>
+  <hr>
+  <div class="owners">
+    <span><b>N. Dhanunjaya</b> &nbsp; 📞 91338075715</span>
+    <span><b>N. Govindu</b> &nbsp; 📞 9553075715</span>
+  </div>
+  <div class="center" style="font-size:12px;color:#666;margin-bottom:20px">Season: <b>${data.seasonLabel}</b> &nbsp;·&nbsp; Printed: ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})}</div>`;
+
+  data.pages.forEach(pg => {
+    if (!pg.entries.length) return;
+    const grouped = groupByName(pg.entries);
+    const tot = pageTotal(pg.entries);
+    body += `<div class="page-title">📅 ${pg.date}</div>`;
+    body += `<table><thead><tr><th>Farmer Name</th><th>Hours</th><th>Minutes</th><th>Total Time</th><th>Place / Field</th></tr></thead><tbody>`;
+    pg.entries.forEach(e => {
+      body += `<tr><td>${e.name}</td><td>${e.hours}</td><td>${String(e.minutes).padStart(2,'0')}</td><td>${hm(e.hours*60+e.minutes)}</td><td>${e.place}</td></tr>`;
+    });
+    // Per-name subtotals
+    Object.keys(grouped).forEach(name => {
+      if (grouped[name].length > 1) {
+        const sub = grouped[name].reduce((s, e) => s + e.hours*60+e.minutes, 0);
+        body += `<tr class="totals-row"><td colspan="3">↳ ${name} subtotal</td><td>${hm(sub)}</td><td></td></tr>`;
+      }
+    });
+    body += `<tr class="grand-row"><td colspan="3"><b>Day Total</b></td><td><b>${hm(tot)}</b></td><td>${pg.entries.length} entries</td></tr>`;
+    body += `</tbody></table>`;
+  });
+
+  body += `<div class="season-head">📊 Full Season Totals — ${data.seasonLabel}</div>`;
+  body += `<table><thead><tr><th>Farmer Name</th><th>Total Time</th><th>Entries</th><th>Days Active</th></tr></thead><tbody>`;
+  Object.keys(totals).sort().forEach(n => {
+    const entries = data.pages.reduce((s, p) => s + p.entries.filter(e => e.name === n).length, 0);
+    const days    = data.pages.filter(p => p.entries.some(e => e.name === n)).length;
+    body += `<tr><td>${n}</td><td><b>${hm(totals[n])}</b></td><td>${entries}</td><td>${days}</td></tr>`;
+  });
+  body += `<tr class="grand-row"><td><b>Grand Total</b></td><td><b>${hm(grand)}</b></td><td>${data.pages.reduce((s,p)=>s+p.entries.length,0)}</td><td>${data.pages.filter(p=>p.entries.length>0).length} day(s)</td></tr>`;
+  body += `</tbody></table></body></html>`;
+  return body;
+}
+
+function printAll() {
+  closeModal();
+  const w = window.open('', '_blank');
+  if (w) { w.document.write(buildPrintHTML()); w.document.close(); setTimeout(() => w.print(), 400); }
+}
+
+/* ── Copy ── */
+function copyText() {
+  let text = `MAHALAKSHMI HARVESTERS\n`;
+  text += `Season: ${data.seasonLabel}\n`;
+  text += `Owners: N. Dhanunjaya (91338075715) | N. Govindu (9553075715)\n`;
+  text += `${'─'.repeat(50)}\n\n`;
+  data.pages.forEach(pg => {
+    if (!pg.entries.length) return;
+    text += `📅 ${pg.date}\n`;
+    pg.entries.forEach(e => { text += `  ${e.name.padEnd(20)} ${String(e.hours).padStart(2,'0')}h ${String(e.minutes).padStart(2,'0')}m   📍 ${e.place}\n`; });
+    text += `  Day total: ${hm(pageTotal(pg.entries))}\n\n`;
+  });
+  const totals = seasonTotals();
+  text += `${'─'.repeat(50)}\nSEASON TOTALS:\n`;
+  Object.keys(totals).sort().forEach(n => { text += `  ${n.padEnd(20)} ${hm(totals[n])}\n`; });
+  text += `  ${'─'.repeat(34)}\n`;
+  text += `  ${'Grand Total'.padEnd(20)} ${hm(Object.values(totals).reduce((a,b)=>a+b,0))}\n`;
+
+  navigator.clipboard.writeText(text)
+    .then(() => toast('Summary copied to clipboard!'))
+    .catch(() => toast('Copy failed — use Print instead.', '⚠️'));
+}
+
+/* ── Reset ── */
+function clearAll() {
+  if (!confirm('Delete ALL data? This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  data = { pages: [], seasonLabel: 'Kharif / Rabi 2025-26' };
+  activePage = 0;
+  initFirstPage();
+  render();
+  toast('All data cleared', '🗑️');
+}
+
+/* ── Init ── */
+load();
+activePage = Math.max(0, data.pages.length - 1);
+render();
+</script>
+</body>
+</html>
